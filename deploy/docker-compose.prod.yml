@@ -7,7 +7,7 @@
 # actualizaciones como PR (.github/dependabot.yml) y pasan por CI antes de llegar aquí.
 services:
   postgres:
-    image: postgres:16.15-alpine
+    image: postgres:16.16-alpine
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-multicatalogo}
@@ -22,7 +22,7 @@ services:
       retries: 10
 
   redis:
-    image: redis:8.10.2-alpine
+    image: redis:8.12.0-alpine
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
@@ -71,7 +71,7 @@ services:
   # deploy/cloudflared/ contiene config.yml (rutas dominio -> http://web:80) y
   # credentials.json (secreto del túnel); ambos fuera de git.
   cloudflared:
-    image: cloudflare/cloudflared:2026.10.3
+    image: cloudflare/cloudflared:2026.11.2
     restart: unless-stopped
     command: tunnel --no-autoupdate --config /etc/cloudflared/config.yml run
     volumes:

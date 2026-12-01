@@ -4,7 +4,7 @@
 #   docker compose up -d postgres redis     -> solo infraestructura, para trabajar con `go run .`
 services:
   postgres:
-    image: postgres:16.15-alpine
+    image: postgres:16.16-alpine
     container_name: multicatalogo-db
     restart: unless-stopped
     environment:
@@ -24,7 +24,7 @@ services:
       retries: 10
 
   redis:
-    image: redis:8.10.2-alpine
+    image: redis:8.12.0-alpine
     container_name: multicatalogo-cache
     restart: unless-stopped
     ports:
